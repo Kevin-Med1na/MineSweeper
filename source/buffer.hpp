@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include "setup.hpp"
 
 class Buffer
 {
@@ -65,7 +66,7 @@ void Buffer::disp()
 {
     goToLine(0);
     for (auto str : buf)
-        std::cout << str << std::endl;
+        std::cout << str << clear_line << std::endl;
 }
 
 void Buffer::clear()

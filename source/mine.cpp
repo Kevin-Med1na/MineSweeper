@@ -6,15 +6,19 @@
 
 int main()
 {
-    system("clear");
+    setupConsole();
+    clearScreen();
     setGameMode();
     getQuickClearSettings();
 
     Field field;
 
+    std::cout << hide_cursor; //shown again by restoreConsole() on exit
+
     while (true)
     {
-        system("clear");
+        //each frame is drawn over the previous one, as clearing the screen flickers
+        std::cout << cursor_home;
 
         dispBanner();
         field.drawField();
@@ -27,6 +31,7 @@ int main()
 
         writeBuf.disp();
         writeBuf.clear();
+        std::cout << clear_below << std::flush; //erase what is left of a longer frame
 
         if (gameState == RUNNING)
             field.getMove();

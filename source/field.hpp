@@ -74,7 +74,7 @@ Field::Field()
 
             std::cout << blue_fg << "    Enter number of Mines : " << red_fg;
             std::cin >> m;
-            system("clear");
+            clearScreen();
         } while ((!l || !b || !m) || b < 9 || l > 30 || b > 16);
     }
     x = l / 2;

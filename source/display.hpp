@@ -3,22 +3,27 @@
 #include <iostream>
 #include <iomanip>
 #include <cctype>
+#include <sstream>
 #include "setup.hpp"
 #include "sevsegdisp.hpp"
 #include "colour.hpp"
 
 void dispBanner()
 { //will be moved to separate header later
-    std::cout << blue_fg;
-    std ::cout << R"(
+    std::istringstream banner(R"(
     ##     ##  ##  ##    ## ########  ######  ##      ## ######## ######## ########  ######## ########
     ###   ###  ##  ###   ## ##       ##    ## ##  ##  ## ##       ##       ##     ## ##       ##     ##
     #### ####  ##  ####  ## ##       ##       ##  ##  ## ##       ##       ##     ## ##       ##     ##
     ## ### ##  ##  ## ## ## ######    ######  ##  ##  ## ######   ######   ########  ######   ########
     ##     ##  ##  ##  #### ##             ## ##  ##  ## ##       ##       ##        ##       ##   ##
     ##     ##  ##  ##   ### ##       ##    ## ##  ##  ## ##       ##       ##        ##       ##    ##
-    ##     ##  ##  ##    ## ########  ######   ###  ###  ######## ######## ##        ######## ##     ##)";
-    std::cout << reset << endl;
+    ##     ##  ##  ##    ## ########  ######   ###  ###  ######## ######## ##        ######## ##     ##)");
+
+    //clear_line erases what the previous frame left on each line
+    std::cout << blue_fg;
+    for (std::string line; std::getline(banner, line);)
+        std::cout << line << clear_line << endl;
+    std::cout << reset;
 }
 
 void dispFlagCounter()
@@ -103,7 +108,7 @@ void setGameMode()
         }
         else
             gameMode = (GAME_MODE)ch;
-        system("clear");
+        clearScreen();
 
     } while (ch < 1 || ch > 4);
 }
@@ -137,7 +142,7 @@ void getQuickClearSettings()
         else
             QUICKCLEAR = std::tolower(ch) == 'y' ? true : false;
         
-        system("clear");
+        clearScreen();
 
 
     } while (!(ch == 'y' || ch == 'n'));

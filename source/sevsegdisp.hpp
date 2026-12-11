@@ -122,7 +122,7 @@ void SevSegDisp::set(int n){
 
 void SevSegDisp::update(std::string prepend){
     int homeLine = writeBuf.getCurrLine();
-    int nos[noOfDigits];
+    std::vector<int> nos(noOfDigits);
     int num = number;
     int dig = noOfDigits; 
     while(num || dig){
